@@ -1,0 +1,55 @@
+publiccodeYmlVersion: "0.8"
+name: Markdown Autoformatter GitHub Action
+url: https://github.com/minvws/action-markdown-formatter
+softwareType: addon
+developmentStatus: stable
+
+platforms:
+  - linux
+
+categories:
+  - it-development
+
+organisation:
+  uri: https://github.com/minvws
+  name: Ministerie van Volksgezondheid, Welzijn en Sport
+
+description:
+  en:
+    localisedName: Markdown Autoformatter GitHub Action
+    shortDescription: >-
+      GitHub Action that formats the Markdown files changed in a pull request
+      with Prettier and commits the result.
+    longDescription: |
+      Markdown Autoformatter is a reusable GitHub Action that automatically
+      formats Markdown files using Prettier, so that they adhere to a
+      consistent style and are easier to read and maintain. On pull requests
+      it detects the changed Markdown files, formats them, and commits the
+      changes back to the pull request branch through the GitHub API, which
+      gives signed commits. The formatting can be customised with a Prettier
+      configuration file in the repository.
+    documentation: https://github.com/minvws/action-markdown-formatter#readme
+    features:
+      - Formats only the Markdown files changed in a pull request
+      - Uses Prettier for consistent Markdown style
+      - Commits the formatted files back to the pull request
+      - Signed commits through the GitHub API
+      - Customisable with a Prettier configuration file
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Ministerie van Volksgezondheid, Welzijn en Sport
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Ministerie van Volksgezondheid, Welzijn en Sport
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
+
+dependsOn:
+  proprietary:
+    - name: GitHub Actions
