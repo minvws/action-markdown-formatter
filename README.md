@@ -15,7 +15,8 @@ request.
 - A GitHub token passed as `github_token` (for example `secrets.GITHUB_TOKEN`),
   with the job permissions `contents: write` and `pull-requests: write`.
 - No separate checkout step is needed: the action checks out the pull request
-  branch and sets up Node.js 22 itself, and runs Prettier 3.6.2 through `npx`.
+  branch and sets up Node.js 22 itself, and runs Prettier 3.6.2 through `npx`,
+  unless [the project's own version](#using-the-projects-prettier) is used.
 
 ### Install
 
@@ -29,15 +30,33 @@ uses: minvws/action-markdown-formatter@v1
 
 The action has the following inputs:
 
-| Name           | Required | Default | Description                      |
-| -------------- | -------- | ------- | -------------------------------- |
-| `github_token` | yes      |         | GitHub token for pushing changes |
+| Name                   | Required | Default | Description                                                                                       |
+| ---------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------- |
+| `github_token`         | yes      |         | GitHub token for pushing changes                                                                  |
+| `use_project_prettier` | no       | `false` | Use the Prettier version in the project's `package-lock.json` instead of the one this action pins |
 
 You can customize the default behavior of the action by providing a prettier
 configuration file (e.g., `.prettierrc`, `.prettierrc.json`, etc.) in the root
 of your repository. For more information on Prettier configuration options,
 please refer to the
 [Prettier documentation](https://prettier.io/docs/configuration).
+
+### Using the project's Prettier
+
+Different versions of Prettier can format the same file differently. When an
+editor uses another version than this action, the two keep undoing each other's
+changes. To prevent that, add `prettier` to the `devDependencies` of your
+project, commit the `package-lock.json`, and let the action use that version:
+
+```yaml
+- uses: minvws/action-markdown-formatter@v1
+  with:
+    github_token: ${{ secrets.GITHUB_TOKEN }}
+    use_project_prettier: true
+```
+
+The `package.json` and `package-lock.json` have to be in the root of the
+repository. The action installs the dependencies with `npm ci --ignore-scripts`.
 
 ## Usage
 
