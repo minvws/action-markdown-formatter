@@ -29,12 +29,19 @@ runs:
       if: ${{ github.event_name == 'pull_request' }}
       uses: actions/setup-node@v7.2.0
       with:
-        node-version: "22"
+        node-version: "lts/*"
 
-    - name: Install the project's Prettier
-      if: ${{ github.event_name == 'pull_request' && inputs.use_project_prettier == 'true' }}
+    # From this action's own package-lock.json, or from the project's
+    - name: Install Prettier
+      if: ${{ github.event_name == 'pull_request' }}
+      id: prettier
       shell: bash
-      run: npm ci --ignore-scripts
+      env:
+        USE_PROJECT_PRETTIER: ${{ inputs.use_project_prettier }}
+      run: |
+        if [ "$USE_PROJECT_PRETTIER" != "true" ]; then cd "$GITHUB_ACTION_PATH"; fi
+        npm ci --ignore-scripts
+        echo "path=$PWD/node_modules/.bin/prettier" >> "$GITHUB_OUTPUT"
 
     - name: Get changed markdown files in the PR
       if: ${{ github.event_name == 'pull_request' }}
@@ -49,7 +56,10 @@ runs:
     - name: Format changed markdown files with Prettier
       if: ${{ github.event_name == 'pull_request' && steps.changed-markdown-files.outputs.files != '' }}
       shell: bash
-      run: npx ${{ inputs.use_project_prettier == 'true' && '--no-install prettier' || 'prettier@3.6.2' }} --write ${{ steps.changed-markdown-files.outputs.files }}
+      env:
+        PRETTIER: ${{ steps.prettier.outputs.path }}
+      run: |
+        "$PRETTIER" --write ${{ steps.changed-markdown-files.outputs.files }}
 
     # Use the REST API to commit changes, so we get automatic commit signing
     - name: Commit and push changes

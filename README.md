@@ -15,8 +15,9 @@ request.
 - A GitHub token passed as `github_token` (for example `secrets.GITHUB_TOKEN`),
   with the job permissions `contents: write` and `pull-requests: write`.
 - No separate checkout step is needed: the action checks out the pull request
-  branch and sets up Node.js 22 itself, and runs Prettier 3.6.2 through `npx`,
-  unless [the project's own version](#using-the-projects-prettier) is used.
+  branch, sets up the newest LTS version of Node.js, and installs the Prettier
+  version in its own [`package.json`](./package.json), unless
+  [the project's version](#using-the-projects-prettier) is used.
 
 ### Install
 
