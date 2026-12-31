@@ -6,3 +6,12 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+
+  # Prettier. A new version can format the documents of everyone who uses this
+  # action differently, so check its changelog before merging.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
